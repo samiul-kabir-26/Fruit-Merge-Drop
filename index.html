@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fruit Merge Drop — Suika Arcade</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="stage">
+    <aside class="panel panel-left">
+      <div class="brand-card">
+        <span class="brand-badge">SUIKA MERGE</span>
+        <h1>Fruit Merge <span>Drop</span></h1>
+        <p class="subtitle">Drop matching fruits to fuse bigger ones — aim for the giant Watermelon!</p>
+      </div>
+
+      <div class="score-cards">
+        <div class="stat-box">
+          <span class="stat-label">SCORE</span>
+          <strong class="stat-value" id="scoreValue">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">BEST</span>
+          <strong class="stat-value" id="bestValue">0</strong>
+        </div>
+      </div>
+
+      <div class="next-card">
+        <span class="stat-label">NEXT FRUIT</span>
+        <canvas id="nextCanvas" width="96" height="96"></canvas>
+        <span class="next-name" id="nextName">Cherry</span>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-wood" id="restartBtn">Restart</button>
+        <button type="button" class="btn btn-icon" id="soundBtn" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+      </div>
+    </aside>
+
+    <main class="jar-wrap">
+      <div class="jar-frame">
+        <canvas id="gameCanvas"></canvas>
+
+        <div class="overlay" id="gameOverOverlay" hidden>
+          <div class="overlay-card">
+            <span class="overlay-badge">JAR FULL!</span>
+            <h2>Harvest Complete</h2>
+            <div class="overlay-stats">
+              <div><span>Final Score</span><strong id="finalScore">0</strong></div>
+              <div><span>Best Fruit</span><strong id="finalBestFruit">Cherry</strong></div>
+              <div><span>Merges</span><strong id="finalMerges">0</strong></div>
+            </div>
+            <button type="button" class="btn btn-primary" id="playAgainBtn">Play Again</button>
+          </div>
+        </div>
+      </div>
+      <p class="controls-tip">Move mouse or drag to aim · Click / Tap / Space to drop · ← / → keys</p>
+    </main>
+
+    <aside class="panel panel-right">
+      <div class="evo-card">
+        <span class="stat-label">FRUIT EVOLUTION</span>
+        <canvas id="evoCanvas" width="210" height="360"></canvas>
+        <p class="evo-note">Two Watermelons merge for a +100 Burst!</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Integrates PlatformGameSDK directly in js/app.js -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
